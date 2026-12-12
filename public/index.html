@@ -7,6 +7,8 @@
 <title>Backline — Developer Console</title>
 <meta name="description" content="Backline: queues, webhooks, payments, API keys and logs — one backend, one console.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Cpath d='M9 8v16M9 16h7a4 4 0 1 0 0-8H9M9 16h8a4 4 0 1 1 0 8H9' stroke='%23C8F542' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -69,7 +71,7 @@
           <span data-i18n="password">Password</span>
           <span class="input-wrap">
             <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••••" required>
-            <button type="button" class="reveal-btn" id="revealPw" aria-label="Show password">👁</button>
+            <button type="button" class="reveal-btn" id="revealPw" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </span>
         </label>
         <p class="form-error" id="authError" role="alert" hidden></p>
@@ -98,12 +100,12 @@
     <button class="workspace-switch" id="workspaceSwitch" type="button" aria-haspopup="true">
       <span class="ws-avatar" id="wsAvatar">A</span>
       <span class="ws-meta"><strong id="wsName">Acme Inc</strong><small id="wsPlan">Scale plan · Production</small></span>
-      <span class="chev" aria-hidden="true">⌄</span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="ws-menu" id="wsMenu" hidden>
       <p class="menu-label" data-i18n="workspaces">Workspaces</p>
       <div id="wsList"></div>
-      <button class="menu-item" id="wsCreate" type="button">＋ <span data-i18n="newWorkspace">New workspace</span></button>
+      <button class="menu-item" id="wsCreate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="newWorkspace">New workspace</span></button>
     </div>
 
     <nav class="nav" id="mainNav" aria-label="Console"></nav>
@@ -116,7 +118,7 @@
       <div class="user-row">
         <span class="avatar" id="userAvatar">O</span>
         <span class="user-meta"><strong id="userName">Omar</strong><small id="userEmail">demo@backline.dev</small></span>
-        <button class="icon-btn ghost" id="logoutBtn" type="button" title="Sign out" aria-label="Sign out">⎋</button>
+        <button class="icon-btn ghost" id="logoutBtn" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></button>
       </div>
     </div>
   </aside>
@@ -124,23 +126,23 @@
 
   <div class="main-col">
     <header class="topbar">
-      <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Menu">☰</button>
+      <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="crumbs">
         <span class="crumb-root" id="crumbRoot">Acme Inc</span>
         <span class="crumb-sep" aria-hidden="true">/</span>
         <strong id="crumbPage">Overview</strong>
-        <span class="badge badge-demo" id="demoBadge" hidden>● <span data-i18n="demoData">Demo data</span></span>
-        <span class="badge badge-live" id="liveBadge" hidden>● <span data-i18n="liveApi">Live API</span></span>
+        <span class="badge badge-demo" id="demoBadge" hidden><i class="badge-dot"></i><span data-i18n="demoData">Demo data</span></span>
+        <span class="badge badge-live" id="liveBadge" hidden><i class="badge-dot"></i><span data-i18n="liveApi">Live API</span></span>
       </div>
       <div class="top-actions">
         <label class="search-box">
-          <span aria-hidden="true">⌕</span>
+          <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
           <input id="globalSearch" type="search" placeholder="Search jobs, keys, charges…" data-i18n-ph="searchPh">
           <kbd>⌘K</kbd>
         </label>
         <button class="icon-btn" id="langBtn" type="button" aria-label="Language / اللغة">عربي</button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
-        <button class="btn btn-primary btn-sm" id="quickCreate" type="button">＋ <span data-i18n="create">Create</span></button>
+        <button class="btn btn-primary btn-sm" id="quickCreate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="create">Create</span></button>
       </div>
     </header>
     <main id="view" class="view" tabindex="-1"></main>
