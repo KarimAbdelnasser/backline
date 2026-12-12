@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Backline — Developer Console</title>
+<meta name="description" content="Backline: queues, webhooks, payments, API keys and logs — one backend, one console.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Cpath d='M9 8v16M9 16h7a4 4 0 1 0 0-8H9M9 16h8a4 4 0 1 1 0 8H9' stroke='%23C8F542' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span><span class="grid-fade"></span></div>
+
+<!-- ══════════ AUTH ══════════ -->
+<section id="authView" class="auth">
+  <div class="auth-brand">
+    <a class="logo" href="#" aria-label="Backline">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 7v18M9 16h7a4.5 4.5 0 1 0 0-9H9M9 16h8a4.5 4.5 0 1 1 0 9H9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="logo-word">backline<span class="logo-dot">.</span></span>
+    </a>
+    <div class="auth-hero">
+      <p class="eyebrow" data-i18n="authEyebrow">Unified backend infrastructure</p>
+      <h1 data-i18n="authTitle">The backend behind your backend.</h1>
+      <p class="auth-sub" data-i18n="authSub">Queues, webhooks, payments, API keys and audit logs — one API, one console, zero glue code.</p>
+      <div class="auth-terminal" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>backline — zsh</span></div>
+        <pre><code><span class="tk-p">$</span> curl api.backline.dev/v1/queues/emails/jobs \
+    -H <span class="tk-s">"Authorization: Bearer bk_live_…"</span> \
+    -d <span class="tk-s">'{"to":"omar@acme.dev","template":"welcome"}'</span>
+<span class="tk-ok">✓ 202</span> <span class="tk-dim">job_8fK2… queued · 12ms</span>
+<span class="tk-p">$</span> backline webhooks tail
+<span class="tk-dim">→ charge.succeeded</span> <span class="tk-ok">200 · signed ✓</span></code></pre>
+      </div>
+      <ul class="auth-points">
+        <li><span class="dot-ok"></span><span data-i18n="authP1">99.99% delivery, signed &amp; retried</span></li>
+        <li><span class="dot-ok"></span><span data-i18n="authP2">Dead-letter queues with one-click replay</span></li>
+        <li><span class="dot-ok"></span><span data-i18n="authP3">Payments reconciled to the cent</span></li>
+      </ul>
+    </div>
+    <p class="auth-foot">© 2026 Backline · <span data-i18n="authFoot">Built for developers who ship.</span></p>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-tools">
+      <button class="icon-btn" id="authLangBtn" type="button" aria-label="Language / اللغة">عربي</button>
+      <button class="icon-btn" id="authThemeBtn" type="button" aria-label="Toggle theme"></button>
+    </div>
+    <div class="auth-card">
+      <h2 id="authHeading" data-i18n="welcomeBack">Welcome back</h2>
+      <p class="muted" id="authSubHeading" data-i18n="welcomeSub">Sign in to your workspace console.</p>
+
+      <div class="segmented" role="tablist" aria-label="Auth mode">
+        <button type="button" id="tabLogin" class="seg active" data-i18n="signIn">Sign in</button>
+        <button type="button" id="tabSignup" class="seg" data-i18n="createAccount">Create account</button>
+        <span class="seg-thumb" id="segThumb" aria-hidden="true"></span>
+      </div>
+
+      <form id="authForm" novalidate>
+        <label class="field" id="nameField" hidden>
+          <span data-i18n="fullName">Full name</span>
+          <input id="authName" type="text" autocomplete="name" placeholder="Omar Karim">
+        </label>
+        <label class="field">
+          <span data-i18n="email">Email</span>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@company.dev" required>
+        </label>
+        <label class="field">
+          <span data-i18n="password">Password</span>
+          <span class="input-wrap">
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+            <button type="button" class="reveal-btn" id="revealPw" aria-label="Show password">👁</button>
+          </span>
+        </label>
+        <p class="form-error" id="authError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block btn-lg" id="authSubmit" type="submit"><span data-i18n="signIn">Sign in</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="or-row"><span data-i18n="or">or</span></div>
+      <button class="btn btn-demo btn-block btn-lg" id="demoBtn" type="button">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="tryDemo">Explore the live demo</span>
+        <code>demo@backline.dev</code>
+      </button>
+      <p class="auth-note" data-i18n="authNote">Demo workspace is fully populated — every screen, no card required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ APP SHELL ══════════ -->
+<div id="appView" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <a class="logo logo-side" href="#overview" data-nav="overview">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 7v18M9 16h7a4.5 4.5 0 1 0 0-9H9M9 16h8a4.5 4.5 0 1 1 0 9H9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="logo-word">backline<span class="logo-dot">.</span></span>
+    </a>
+
+    <button class="workspace-switch" id="workspaceSwitch" type="button" aria-haspopup="true">
+      <span class="ws-avatar" id="wsAvatar">A</span>
+      <span class="ws-meta"><strong id="wsName">Acme Inc</strong><small id="wsPlan">Scale plan · Production</small></span>
+      <span class="chev" aria-hidden="true">⌄</span>
+    </button>
+    <div class="ws-menu" id="wsMenu" hidden>
+      <p class="menu-label" data-i18n="workspaces">Workspaces</p>
+      <div id="wsList"></div>
+      <button class="menu-item" id="wsCreate" type="button">＋ <span data-i18n="newWorkspace">New workspace</span></button>
+    </div>
+
+    <nav class="nav" id="mainNav" aria-label="Console"></nav>
+
+    <div class="side-foot">
+      <div class="health-card" id="healthCard">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span><strong data-i18n="allSystems">All systems operational</strong><small id="healthMeta">api.backline.dev · 38ms</small></span>
+      </div>
+      <div class="user-row">
+        <span class="avatar" id="userAvatar">O</span>
+        <span class="user-meta"><strong id="userName">Omar</strong><small id="userEmail">demo@backline.dev</small></span>
+        <button class="icon-btn ghost" id="logoutBtn" type="button" title="Sign out" aria-label="Sign out">⎋</button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Menu">☰</button>
+      <div class="crumbs">
+        <span class="crumb-root" id="crumbRoot">Acme Inc</span>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <strong id="crumbPage">Overview</strong>
+        <span class="badge badge-demo" id="demoBadge" hidden>● <span data-i18n="demoData">Demo data</span></span>
+        <span class="badge badge-live" id="liveBadge" hidden>● <span data-i18n="liveApi">Live API</span></span>
+      </div>
+      <div class="top-actions">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search jobs, keys, charges…" data-i18n-ph="searchPh">
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Language / اللغة">عربي</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+        <button class="btn btn-primary btn-sm" id="quickCreate" type="button">＋ <span data-i18n="create">Create</span></button>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+    <footer class="app-foot"><span>Backline Console</span><span class="dot-sep">·</span><span id="footStatus">—</span><span class="spacer"></span><span data-i18n="footHint">Press ⌘K to search · ? for shortcuts</span></footer>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
