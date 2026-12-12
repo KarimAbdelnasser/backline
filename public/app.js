@@ -6,10 +6,10 @@
    ═══════════════════════════════════════════════════════════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>new Intl.NumberFormat(state.lang==="ar"?"ar-EG":"en-US").format(Math.round(n||0));
-const money=(c,cur="USD")=>new Intl.NumberFormat(state.lang==="ar"?"ar-EG":"en-US",{style:"currency",currency:cur}).format((c||0)/100);
+const fmt=n=>new Intl.NumberFormat(state.lang==="ar"?"ar-EG-u-nu-latn":"en-US").format(Math.round(n||0));
+const money=(c,cur="USD")=>new Intl.NumberFormat(state.lang==="ar"?"ar-EG-u-nu-latn":"en-US",{style:"currency",currency:cur}).format((c||0)/100);
 const ago=iso=>{const s=(Date.now()-new Date(iso))/1e3;if(s<60)return state.lang==="ar"?"الآن":"just now";if(s<3600)return Math.floor(s/60)+(state.lang==="ar"?" د":"m ago");if(s<86400)return Math.floor(s/3600)+(state.lang==="ar"?" س":"h ago");return Math.floor(s/86400)+(state.lang==="ar"?" يوم":"d ago")};
-const dt=iso=>new Date(iso).toLocaleString(state.lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const dt=iso=>new Date(iso).toLocaleString(state.lang==="ar"?"ar-EG-u-nu-latn":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const uid=p=>p+"_"+Math.random().toString(36).slice(2,10);
 
 /* ─────────────────────────── i18n ─────────────────────────── */
@@ -23,18 +23,18 @@ webhooksT:"Webhooks",webhooksS:"Signed event deliveries with automatic retries a
 paymentsT:"Payments",paymentsS:"Charges, refunds and reconciliation — matched to the cent, every night.",gross:"Gross volume",net:"Net after fees",refunded:"Refunded",recon:"Reconciliation",reconS:"Last nightly run",customer:"Customer",amount:"Amount",method:"Method",refund:"Refund",refundT:"Refund this charge?",refundS:"The full amount returns to the customer's original payment method.",noCharges:"No charges yet",noChargesS:"Charges you create through the API will land here.",matched:"matched",payout:"Next payout",
 logsT:"Audit logs",logsS:"Every mutation, every actor, every key — immutable and searchable.",actor:"Actor",action:"Action",target:"Target",when:"When",noLogs:"Nothing matches",noLogsS:"Try a different search or filter.",all:"All",
 settingsT:"Settings",settingsS:"Workspace, appearance and session preferences.",workspace:"Workspace",workspaceS:"Name shown across the console and in emails.",save:"Save changes",appearance:"Appearance",appearanceS:"Theme applies instantly and is remembered on this device.",dark:"Dark",light:"Light",language:"Language",languageS:"Full Arabic translation with right-to-left layout.",session:"Session",sessionS:"Signed in as",signOut:"Sign out",notif:"Email alerts",notifS:"DLQ spikes, failed deliveries and payout reports.",saved:"Settings saved",
-st_succeeded:"Succeeded",st_completed:"Completed",st_active:"Active",st_waiting:"Waiting",st_failed:"Failed",st_dead:"Dead letter",st_delivered:"Delivered",st_pending:"Pending",st_refunded:"Refunded",st_processing:"Processing",st_disabled:"Disabled",st_retrying:"Retrying",st_queued:"Queued",
+st_matched:"Matched",st_succeeded:"Succeeded",st_completed:"Completed",st_active:"Active",st_waiting:"Waiting",st_failed:"Failed",st_dead:"Dead letter",st_delivered:"Delivered",st_pending:"Pending",st_refunded:"Refunded",st_processing:"Processing",st_disabled:"Disabled",st_retrying:"Retrying",st_queued:"Queued",
 toastDemo:"Demo mode",toastDemoS:"API unreachable — exploring seeded demo data. Actions simulate locally.",toastLive:"Connected",toastLiveS:"Live API data loaded.",errAuth:"Could not sign in. Check your credentials and try again.",welcome:"Welcome to Backline",searchResults:"filtered by search"},
-ar:{authEyebrow:"بنية باك إند موحّدة",authTitle:"الباك إند اللي ورا الباك إند بتاعك.",authSub:"طوابير، ويب هوكس، مدفوعات، مفاتيح API وسجلات تدقيق — API واحد وكونسول واحد، من غير كود لزق.",authP1:"توصيل ٩٩٫٩٩٪ موقّع وبإعادة محاولة",authP2:"طوابير رسائل ميتة بإعادة تشغيل بضغطة",authP3:"مدفوعات متطابقة لآخر قرش",authFoot:"اتعمل لمطوّرين بيوصّلوا.",welcomeBack:"أهلاً بعودتك",welcomeSub:"سجّل دخولك لكونسول مساحة العمل.",createTitle:"أنشئ مساحة عملك",createSub:"ابدأ الشغل في أقل من دقيقة.",signIn:"تسجيل الدخول",createAccount:"إنشاء حساب",fullName:"الاسم بالكامل",email:"البريد الإلكتروني",password:"كلمة المرور",or:"أو",tryDemo:"جرّب الديمو المباشر",authNote:"مساحة الديمو مليانة بيانات — كل الشاشات، من غير كارت.",workspaces:"مساحات العمل",newWorkspace:"مساحة عمل جديدة",allSystems:"كل الأنظمة شغالة",demoData:"بيانات تجريبية",liveApi:"API مباشر",searchPh:"ابحث في المهام والمفاتيح والمدفوعات…",create:"إنشاء",footHint:"اضغط ⌘K للبحث",
+ar:{authEyebrow:"بنية باك إند موحّدة",authTitle:"الباك إند اللي ورا الباك إند بتاعك.",authSub:"طوابير، ويب هوكس، مدفوعات، مفاتيح API وسجلات تدقيق — API واحد وكونسول واحد، من غير كود لزق.",authP1:"توصيل 99.99% موقّع وبإعادة محاولة",authP2:"طوابير رسائل ميتة بإعادة تشغيل بضغطة",authP3:"مدفوعات متطابقة لآخر قرش",authFoot:"اتعمل لمطوّرين بيوصّلوا.",welcomeBack:"أهلاً بعودتك",welcomeSub:"سجّل دخولك لكونسول مساحة العمل.",createTitle:"أنشئ مساحة عملك",createSub:"ابدأ الشغل في أقل من دقيقة.",signIn:"تسجيل الدخول",createAccount:"إنشاء حساب",fullName:"الاسم بالكامل",email:"البريد الإلكتروني",password:"كلمة المرور",or:"أو",tryDemo:"جرّب الديمو المباشر",authNote:"مساحة الديمو مليانة بيانات — كل الشاشات، من غير كارت.",workspaces:"مساحات العمل",newWorkspace:"مساحة عمل جديدة",allSystems:"كل الأنظمة شغالة",demoData:"بيانات تجريبية",liveApi:"API مباشر",searchPh:"ابحث في المهام والمفاتيح والمدفوعات…",create:"إنشاء",footHint:"اضغط ⌘K للبحث",
 nav_overview:"نظرة عامة",nav_keys:"مفاتيح API",nav_queues:"الطوابير والمهام",nav_webhooks:"الويب هوكس",nav_payments:"المدفوعات",nav_logs:"السجلات",nav_settings:"الإعدادات",navPlatform:"المنصة",navObserve:"المراقبة",
-overviewT:"نظرة عامة",overviewS:"كل اللي الباك إند بتاعك عمله — طلبات ومهام وتوصيلات وفلوس، في لمحة.",last14:"آخر ١٤ يوم",requests:"طلبات API",jobs:"مهام اتعالجت",deliveries:"توصيلات ويب هوك",charges:"مدفوعات",vsPrev:"مقارنة بالفترة اللي فاتت",usage:"الاستخدام",usageS:"الحجم اليومي في مساحة عملك",quotas:"حدود الخطة",quotasS:"بتتصفّر أول الشهر الجاي",recent:"آخر النشاطات",viewAll:"عرض الكل",
+overviewT:"نظرة عامة",overviewS:"كل اللي الباك إند بتاعك عمله — طلبات ومهام وتوصيلات وفلوس، في لمحة.",last14:"آخر 14 يوم",requests:"طلبات API",jobs:"مهام اتعالجت",deliveries:"توصيلات ويب هوك",charges:"مدفوعات",vsPrev:"مقارنة بالفترة اللي فاتت",usage:"الاستخدام",usageS:"الحجم اليومي في مساحة عملك",quotas:"حدود الخطة",quotasS:"بتتصفّر أول الشهر الجاي",recent:"آخر النشاطات",viewAll:"عرض الكل",
 keysT:"مفاتيح API",keysS:"المفاتيح بتوثّق سيرفراتك. السر بيظهر مرة واحدة — خزّنه في خزنة، مش في git.",newKey:"مفتاح جديد",keyName:"الاسم",keyPrefix:"المفتاح",scopes:"الصلاحيات",lastUsed:"آخر استخدام",usageCol:"الاستخدام",created:"اتعمل",revoke:"إلغاء",never:"أبداً",createKey:"إنشاء مفتاح API",createKeyS:"ادّيله اسم وصلاحيات. هتشوف السر مرة واحدة بس.",keyNamePh:"مثال: production-api",secretTitle:"احفظ المفتاح السرّي",secretS:"دي المرة الوحيدة اللي Backline هيعرضه فيها. انسخه لمدير الأسرار دلوقتي.",secretWarn:"أي حد معاه المفتاح يقدر يتصرف باسم مساحة عملك. لو اتسرّب، الغيه فوراً.",copy:"نسخ",copied:"اتنسخ",done:"تم",revokeT:"تلغي المفتاح ده؟",revokeS:"الطلبات اللي بتستخدمه هتفشل فوراً. مفيش تراجع.",cancel:"إلغاء",noKeys:"لسه مفيش مفاتيح",noKeysS:"أنشئ أول مفتاح وابدأ تنادي Backline API.",rateLimit:"حد المعدل",
 queuesT:"الطوابير والمهام",queuesS:"شغل خلفي بإعادة محاولة وتراجع تدريجي وطابور رسائل ميتة تقدر تعيد تشغيله فعلاً.",newQueue:"طابور جديد",waiting:"منتظرة",active:"شغالة",completed:"اكتملت",failed:"فشلت",dlq:"رسائل ميتة",allJobs:"كل المهام",job:"المهمة",payload:"الحمولة",attempts:"المحاولات",status:"الحالة",queuedAt:"دخلت الطابور",replay:"إعادة تشغيل",replayed:"المهمة اتعاد تشغيلها",createQueue:"إنشاء طابور",createQueueS:"الطوابير بتتكوّن مع أول نشر كمان — ده بس بيحجز الاسم.",queueName:"اسم الطابور",noJobs:"مفيش مهام هنا",noJobsS:"المهام المطابقة للفلتر هتظهر لما العمال ياخدوها.",concurrency:"تزامن",
 webhooksT:"الويب هوكس",webhooksS:"توصيلات أحداث موقّعة بإعادة محاولة تلقائية وسجل توصيل كامل.",newSub:"إضافة مشترك",subscribers:"المشتركون",endpoint:"نقطة النهاية",events:"الأحداث",deliveriesLog:"سجل التوصيل",event:"الحدث",response:"الرد",signature:"التوقيع",attempt:"المحاولة",deliveredAt:"اتوصّل",deleteSub:"حذف",createSub:"إضافة مشترك",createSubS:"هنبعت JSON موقّع للرابط ده مع كل حدث مختار.",endpointUrl:"رابط نقطة النهاية",noSubs:"لسه مفيش مشتركين",noSubsS:"ضيف نقطة نهاية وBackline هيبدأ يوصّل أحداث موقّعة ليها.",noDeliv:"لسه مفيش توصيلات",noDelivS:"التوصيلات هتتسجل هنا بالحالة والتوقيع.",
 paymentsT:"المدفوعات",paymentsS:"مدفوعات واستردادات وتسوية — متطابقة لآخر قرش، كل ليلة.",gross:"إجمالي الحجم",net:"الصافي بعد الرسوم",refunded:"المسترد",recon:"التسوية",reconS:"آخر تشغيل ليلي",customer:"العميل",amount:"المبلغ",method:"الوسيلة",refund:"استرداد",refundT:"تسترد المدفوعة دي؟",refundS:"المبلغ كله هيرجع لوسيلة دفع العميل الأصلية.",noCharges:"لسه مفيش مدفوعات",noChargesS:"المدفوعات اللي تنشئها من الـ API هتوصل هنا.",matched:"متطابق",payout:"الدفعة الجاية",
 logsT:"سجلات التدقيق",logsS:"كل تعديل وكل فاعل وكل مفتاح — ثابت وقابل للبحث.",actor:"الفاعل",action:"الإجراء",target:"الهدف",when:"إمتى",noLogs:"مفيش نتائج",noLogsS:"جرّب بحث أو فلتر مختلف.",all:"الكل",
 settingsT:"الإعدادات",settingsS:"مساحة العمل والمظهر وتفضيلات الجلسة.",workspace:"مساحة العمل",workspaceS:"الاسم اللي بيظهر في الكونسول والإيميلات.",save:"حفظ التغييرات",appearance:"المظهر",appearanceS:"الثيم بيطبّق فوراً وبيتفتكر على الجهاز ده.",dark:"داكن",light:"فاتح",language:"اللغة",languageS:"ترجمة عربية كاملة باتجاه من اليمين لليسار.",session:"الجلسة",sessionS:"مسجّل دخول باسم",signOut:"تسجيل الخروج",notif:"تنبيهات الإيميل",notifS:"طفرات الرسائل الميتة والتوصيلات الفاشلة وتقارير الدفعات.",saved:"الإعدادات اتحفظت",
-st_succeeded:"نجحت",st_completed:"اكتملت",st_active:"شغالة",st_waiting:"منتظرة",st_failed:"فشلت",st_dead:"رسالة ميتة",st_delivered:"اتوصّلت",st_pending:"معلّقة",st_refunded:"استُردت",st_processing:"بتتعالج",st_disabled:"معطّلة",st_retrying:"إعادة محاولة",st_queued:"في الطابور",
+st_matched:"متطابقة",st_succeeded:"نجحت",st_completed:"اكتملت",st_active:"شغالة",st_waiting:"منتظرة",st_failed:"فشلت",st_dead:"رسالة ميتة",st_delivered:"اتوصّلت",st_pending:"معلّقة",st_refunded:"استُردت",st_processing:"بتتعالج",st_disabled:"معطّلة",st_retrying:"إعادة محاولة",st_queued:"في الطابور",
 toastDemo:"وضع الديمو",toastDemoS:"الـ API مش متاح — بتستكشف بيانات تجريبية. الإجراءات بتتحاكى محلياً.",toastLive:"متصل",toastLiveS:"بيانات الـ API المباشرة اتحمّلت.",errAuth:"معرفناش نسجّل دخولك. راجع بياناتك وحاول تاني.",welcome:"أهلاً بيك في Backline",searchResults:"مفلتر بالبحث"}};
 const t=k=>(I18N[state.lang]&&I18N[state.lang][k])||I18N.en[k]||k;
 
@@ -129,12 +129,22 @@ queues:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/>',
 webhooks:'<path d="M13 3 4.5 13.5H11L9.5 21 19 10h-6.5L13 3z"/>',
 payments:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h4"/>',
 logs:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/>',
+moon:'<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m4.5 12.5 5 5 10-11"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+download:'<path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/>',
+alert:'<path d="M12 4 2.8 20h18.4L12 4z"/><path d="M12 10v4.5M12 17.4v.1"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.1"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+arrow:'<path d="M4 12h15M14 6l6 6-6 6"/>',
 settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'};
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const NAV=[["overview",null],["keys","4"],["queues","4"],["webhooks","3"],["payments",null],["logs",null],["settings",null]];
 
 /* ─────────────────────────── chrome ─────────────────────────── */
-function applyTheme(){document.documentElement.dataset.theme=state.theme;const ic=state.theme==="dark"?"☀":"☾";$("#themeBtn").textContent=ic;$("#authThemeBtn").textContent=ic;store.set("theme",state.theme)}
+function applyTheme(){document.documentElement.dataset.theme=state.theme;const ic=icon(state.theme==="dark"?"sun":"moon");$("#themeBtn").innerHTML=ic;$("#authThemeBtn").innerHTML=ic;store.set("theme",state.theme)}
 function applyLang(){
   document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";
   $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
@@ -157,27 +167,27 @@ function updateChrome(){
   $("#crumbRoot").textContent=ws.name;$("#crumbPage").textContent=t("nav_"+state.route);
   $("#userName").textContent=u.name||"Developer";$("#userEmail").textContent=u.email||"";
   $("#userAvatar").textContent=(u.name||u.email||"D")[0].toUpperCase();
-  $("#wsList").innerHTML=WORKSPACES.map(w=>`<button type="button" class="menu-item" data-ws="${w.id}"><span class="ws-avatar" style="background:${w.color}">${esc(w.name[0])}</span>${esc(w.name)}${w.id===ws.id?'<span class="check">✓</span>':""}</button>`).join("");
+  $("#wsList").innerHTML=WORKSPACES.map(w=>`<button type="button" class="menu-item" data-ws="${w.id}"><span class="ws-avatar" style="background:${w.color}">${esc(w.name[0])}</span>${esc(w.name)}${w.id===ws.id?'<span class="check">'+icon('check')+'</span>':""}</button>`).join("");
   $$("#wsList [data-ws]").forEach(b=>b.onclick=()=>{const w=WORKSPACES.find(x=>x.id===b.dataset.ws);state.workspace=w;store.set("workspace",w);$("#wsMenu").hidden=true;demo=seedDemo();updateChrome();render();toast(w.name,t("welcome"),"ok")});
   setDemo(state.demo);
 }
 function closeSidebar(){$("#sidebar").classList.remove("open");$("#scrim").hidden=true}
-function go(route){state.route=route;location.hash=route;renderNav();updateChrome();render();$("#view").focus({preventScroll:true});window.scrollTo({top:0,behavior:"smooth"})}
+function go(route){state.route=route;location.hash=route;renderNav();updateChrome();render();$("#view").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
 
 /* toasts + modal */
 function toast(title,sub="",kind="ok"){
   const el=document.createElement("div");el.className="toast toast-"+kind;
-  el.innerHTML=`<span class="toast-ico">${kind==="ok"?"✓":kind==="err"?"!":"◐"}</span><span><strong>${esc(title)}</strong>${sub?`<span>${esc(sub)}</span>`:""}</span>`;
+  const safe=v=>typeof v==="string"?v:(v&&v.message)||"";el.innerHTML=`<span class="toast-ico">${icon(kind==="ok"?"check":kind==="err"?"alert":"info")}</span><span class="toast-text"><strong>${esc(safe(title))}</strong>${safe(sub)?`<span>${esc(safe(sub))}</span>`:""}</span>`;
   $("#toastRoot").appendChild(el);
   setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),380)},4200);
 }
-function modal(html){
+function modal(html){document.body.classList.add("modal-open");
   $("#modalRoot").innerHTML=`<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
   $("#modalBack").addEventListener("mousedown",e=>{if(e.target.id==="modalBack")closeModal()});
   const f=$("#modalRoot input, #modalRoot button.btn-primary");if(f)setTimeout(()=>f.focus(),60);
 }
-function closeModal(){$("#modalRoot").innerHTML=""}
-const modalHead=(title,sub)=>`<div class="modal-head"><div><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div><span class="spacer"></span><button class="icon-btn ghost" onclick="closeModal()" aria-label="Close">✕</button></div>`;
+function closeModal(){$("#modalRoot").innerHTML="";document.body.classList.remove("modal-open")}
+const modalHead=(title,sub)=>`<div class="modal-head"><div><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div><span class="spacer"></span><button class="icon-btn ghost" onclick="closeModal()" aria-label="Close">${icon("x")}</button></div>`;
 window.closeModal=closeModal;
 function confirmModal(title,sub,cta,onYes,danger=true){
   modal(`${modalHead(title,sub)}<div class="modal-foot"><button class="btn" onclick="closeModal()">${t("cancel")}</button><button class="btn ${danger?"btn-danger":"btn-primary"}" id="confirmYes">${esc(cta)}</button></div>`);
@@ -185,7 +195,7 @@ function confirmModal(title,sub,cta,onYes,danger=true){
 }
 async function copyText(txt,btn){
   try{await navigator.clipboard.writeText(txt)}catch{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
-  if(btn){const o=btn.textContent;btn.textContent="✓ "+t("copied");setTimeout(()=>btn.textContent=o,1600)}
+  if(btn){const o=btn.innerHTML;btn.innerHTML=icon("check")+" "+t("copied");setTimeout(()=>btn.innerHTML=o,1600)}
   toast(t("copied"),"","ok");
 }
 
@@ -211,7 +221,7 @@ const spark=(vals,color)=>{const mx=Math.max(...vals),mn=Math.min(...vals);
 async function render(){
   const v=$("#view");v.innerHTML=skeleton();
   const fn={overview:vOverview,keys:vKeys,queues:vQueues,webhooks:vWebhooks,payments:vPayments,logs:vLogs,settings:vSettings}[state.route]||vOverview;
-  try{await fn(v)}catch(e){console.error(e);v.innerHTML=`<div class="card">${empty("⚠","Something went wrong",e.message||"Please retry.",`<button class="btn btn-primary" onclick="render()">Retry</button>`)}</div>`}
+  try{await fn(v)}catch(e){console.error(e);v.innerHTML=`<div class="card">${empty(icon("alert"),"Something went wrong",e.message||"Please retry.",`<button class="btn btn-primary" onclick="render()">Retry</button>`)}</div>`}
   animateBars(v);
 }
 window.render=render;
@@ -222,11 +232,11 @@ async function vOverview(v){
   const series=d.series||demo.overview.series, usage=d.usage||{};
   const quotas=d.quotas||demo.overview.quotas;
   const cards=[
-    ["requests",usage.requests,"#c8f542","▲ 18.2%",1],["jobs",usage.jobs,"#3fd6f2","▲ 11.6%",1],
-    ["deliveries",usage.deliveries,"#a78bfa","▲ 9.4%",1],["charges",usage.charges,"#ffb224","▲ 22.1%",1]];
+    ["requests",usage.requests,"#c8f542","↑ 18.2%",1],["jobs",usage.jobs,"#3fd6f2","↑ 11.6%",1],
+    ["deliveries",usage.deliveries,"#a78bfa","↑ 9.4%",1],["charges",usage.charges,"#ffb224","↑ 22.1%",1]];
   const logs=await load("/api/logs",()=>demo.logs,d=>asList(d,"logs"));
   v.innerHTML=`
-  ${head(t("overviewT"),t("overviewS"),`<span class="badge badge-demo" ${state.demo?"":"hidden"}>● ${t("demoData")}</span><button class="btn" id="ovRange">◷ ${t("last14")}</button><button class="btn btn-primary" id="ovKey">＋ ${t("newKey")}</button>`)}
+  ${head(t("overviewT"),t("overviewS"),`<span class="badge badge-demo" ${state.demo?"":"hidden"}><i class="badge-dot"></i>${t("demoData")}</span><button class="btn" id="ovRange">${icon("clock")} ${t("last14")}</button><button class="btn btn-primary" id="ovKey">${icon("plus")} ${t("newKey")}</button>`)}
   <div class="grid grid-4">${cards.map(([k,val,c,delta])=>`
     <article class="card stat" style="--stat-c:${c};--stat-glow:${c}26">
       <div class="stat-top"><span class="stat-ico">${icon(k==="requests"?"webhooks":k==="jobs"?"queues":k==="deliveries"?"webhooks":"payments")}</span>${t(k)}</div>
@@ -250,16 +260,16 @@ async function vOverview(v){
     </section>
   </div>
   <section class="card mt">
-    <div class="card-head"><h3>${t("recent")}</h3><span class="spacer"></span><button class="btn btn-ghost btn-sm" id="ovLogs">${t("viewAll")} →</button></div>
+    <div class="card-head"><h3>${t("recent")}</h3><span class="spacer"></span><button class="btn btn-ghost btn-sm" id="ovLogs">${t("viewAll")} ${icon("arrow")}</button></div>
     <div class="feed">${(logs||[]).slice(0,5).map(l=>feedItem(l)).join("")||empty("◐",t("noLogs"),t("noLogsS"))}</div>
   </section>`;
   $$("[data-count]",v).forEach(el=>countUp(el,+el.dataset.count));
   drawChart($("#chartHost"),series,state.chartMetric);
   $$("#chartLegend button").forEach(b=>b.onclick=()=>{state.chartMetric=b.dataset.m;$$("#chartLegend button").forEach(x=>x.classList.toggle("on",x===b));drawChart($("#chartHost"),series,state.chartMetric)});
   $("#ovKey").onclick=()=>go("keys");$("#ovLogs").onclick=()=>go("logs");
-  $("#ovRange").onclick=()=>toast(t("last14"),state.lang==="ar"?"نطاق العرض التجريبي ثابت على ١٤ يوم":"Demo range is fixed at 14 days","info");
+  $("#ovRange").onclick=()=>toast(t("last14"),state.lang==="ar"?"نطاق العرض التجريبي ثابت على 14 يوم":"Demo range is fixed at 14 days","info");
 }
-const feedItem=l=>`<div class="feed-item"><span class="feed-ico">${l.action?.includes("key")?"🔑":l.action?.includes("charge")?"💳":l.action?.includes("job")?"⚙":l.action?.includes("subscriber")||l.action?.includes("delivery")?"⚡":"◐"}</span>
+const feedItem=l=>`<div class="feed-item"><span class="feed-ico">${icon(l.action?.includes("key")?"keys":l.action?.includes("charge")?"payments":l.action?.includes("job")||l.action?.includes("queue")?"queues":l.action?.includes("subscriber")||l.action?.includes("delivery")?"webhooks":"logs")}</span>
   <div><p><strong class="mono" style="font-size:13.5px">${esc(l.action)}</strong> <span class="muted">· ${esc(l.target||"")}</span></p><small>${esc(l.actor||"system")}${l.ip?" · "+esc(l.ip):""}</small></div>
   <span class="feed-time">${ago(l.created_at)}</span></div>`;
 
@@ -273,7 +283,7 @@ function drawChart(host,series,metric){
   for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
     path+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
   const grid=[0,.25,.5,.75,1].map(f=>{const y=Y(mx*f/1.15*1.15*f===0?0:mx*f);return `<line class="chart-grid" x1="${P.l}" x2="${W-P.r}" y1="${Y(mx*f)}" y2="${Y(mx*f)}"/><text class="chart-label" x="${P.l-9}" y="${Y(mx*f)+4}" text-anchor="end">${fmt(mx*f)}</text>`}).join("");
-  const labels=series.map((s,i)=>i%2?"":`<text class="chart-label" x="${X(i)}" y="${H-10}" text-anchor="middle">${new Date(s.day).toLocaleDateString(state.lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"short"})}</text>`).join("");
+  const labels=series.map((s,i)=>i%2?"":`<text class="chart-label" x="${X(i)}" y="${H-10}" text-anchor="middle">${new Date(s.day).toLocaleDateString(state.lang==="ar"?"ar-EG-u-nu-latn":"en-GB",{day:"numeric",month:"short"})}</text>`).join("");
   host.innerHTML=`<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t(metric))} chart">
     <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colors[metric]}" stop-opacity=".32"/><stop offset="1" stop-color="${colors[metric]}" stop-opacity="0"/></linearGradient></defs>
     ${grid}<path class="chart-area" d="${path} L${X(series.length-1)},${H-P.b} L${P.l},${H-P.b} Z" fill="url(#cg)"/>
@@ -294,7 +304,7 @@ function drawChart(host,series,metric){
 async function vKeys(v){
   let keys=await load("/api/keys",()=>demo.keys,d=>asList(d,"keys"));
   if(state.query)keys=keys.filter(k=>JSON.stringify(k).toLowerCase().includes(state.query));
-  v.innerHTML=`${head(t("keysT"),t("keysS"),`<button class="btn btn-primary" id="newKeyBtn">＋ ${t("newKey")}</button>`)}
+  v.innerHTML=`${head(t("keysT"),t("keysS"),`<button class="btn btn-primary" id="newKeyBtn">${icon("plus")} ${t("newKey")}</button>`)}
   <section class="card">${keys.length?`<div class="table-wrap"><table>
     <thead><tr><th>${t("keyName")}</th><th>${t("keyPrefix")}</th><th>${t("scopes")}</th><th>${t("usageCol")} / ${t("rateLimit")}</th><th>${t("lastUsed")}</th><th></th></tr></thead>
     <tbody>${keys.map(k=>{const pct=Math.min(100,Math.round((k.usage||0)/(k.rate_limit||600)*100));
@@ -306,7 +316,7 @@ async function vKeys(v){
         <span class="cell-sub">${fmt(k.quota_used||0)} / ${fmt(k.quota||500000)} ${state.lang==="ar"?"هذا الشهر":"this month"}</span></td>
       <td>${k.last_used_at?ago(k.last_used_at):`<span class="muted">${t("never")}</span>`}</td>
       <td><div class="row-actions"><button class="mini-btn" data-copy="${esc(k.prefix||"")}">${t("copy")}</button><button class="mini-btn danger" data-revoke="${esc(k.id)}">${t("revoke")}</button></div></td></tr>`}).join("")}</tbody></table></div>`
-    :empty("🔑",t("noKeys"),t("noKeysS"),`<button class="btn btn-primary" id="emptyKeyBtn">＋ ${t("newKey")}</button>`)}</section>`;
+    :empty(icon("keys"),t("noKeys"),t("noKeysS"),`<button class="btn btn-primary" id="emptyKeyBtn">${icon("plus")} ${t("newKey")}</button>`)}</section>`;
   const openCreate=()=>createKeyModal();
   $("#newKeyBtn").onclick=openCreate;const eb=$("#emptyKeyBtn");if(eb)eb.onclick=openCreate;
   $$("[data-copy]",v).forEach(b=>b.onclick=()=>copyText(b.dataset.copy+"••••",b));
@@ -334,7 +344,7 @@ function createKeyModal(){
     const secret=created.secret||created.key||created.api_key||"bk_live_"+Math.random().toString(36).slice(2,26);
     if(!demo.keys.find(k=>k.id===created.id))demo.keys.unshift({id:created.id||uid("key"),name:created.name||name,prefix:created.prefix||secret.slice(0,12),scopes:created.scopes||scopes,created_at:created.created_at||new Date().toISOString(),last_used_at:null,rate_limit:rate,usage:0,quota_used:0,quota:500000});
     modal(`${modalHead(t("secretTitle"),t("secretS"))}<div class="modal-body">
-      <div class="warn-box">⚠ <span>${t("secretWarn")}</span></div>
+      <div class="warn-box">${icon("alert")} <span>${t("secretWarn")}</span></div>
       <div class="secret-box"><code>${esc(secret)}</code><button class="mini-btn accent" id="copySecret">${t("copy")}</button></div></div>
       <div class="modal-foot"><button class="btn btn-primary" id="secretDone">${t("done")}</button></div>`);
     $("#copySecret").onclick=e=>copyText(secret,e.currentTarget);
@@ -350,7 +360,7 @@ async function vQueues(v){
   let jobs=q?await load(`/api/queues/${q.id}/jobs`,()=>demo.jobs[q.id]||[],d=>asList(d,"jobs")):[];
   if(state.jobFilter!=="all")jobs=jobs.filter(j=>state.jobFilter==="dead"?j.status==="dead":j.status===state.jobFilter);
   if(state.query)jobs=jobs.filter(j=>JSON.stringify(j).toLowerCase().includes(state.query));
-  v.innerHTML=`${head(t("queuesT"),t("queuesS"),`<button class="btn btn-primary" id="newQueueBtn">＋ ${t("newQueue")}</button>`)}
+  v.innerHTML=`${head(t("queuesT"),t("queuesS"),`<button class="btn btn-primary" id="newQueueBtn">${icon("plus")} ${t("newQueue")}</button>`)}
   <div class="grid grid-4">${queues.map(x=>`
     <button type="button" class="card queue-card ${x.id===state.queueId?"sel":""}" data-q="${esc(x.id)}">
       <h3><span class="pulse-dot" style="${x.dead?"background:var(--amber)":""}"></span><span class="mono">${esc(x.name)}</span></h3>
@@ -369,7 +379,7 @@ async function vQueues(v){
       <td>${pill(j.status)}</td><td class="num">${j.attempts??1} / 5</td>
       <td>${ago(j.created_at)}<span class="cell-sub">${esc(j.duration||"")}</span></td>
       <td><div class="row-actions">${j.status==="dead"||j.status==="failed"?`<button class="mini-btn accent" data-replay="${esc(j.id)}">↻ ${t("replay")}</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`
-    :empty("⚙",t("noJobs"),t("noJobsS"))}</section>`;
+    :empty(icon("queues"),t("noJobs"),t("noJobsS"))}</section>`;
   $$("[data-q]",v).forEach(b=>b.onclick=()=>{state.queueId=b.dataset.q;render()});
   $$("#jobTabs .tab").forEach(b=>b.onclick=()=>{state.jobFilter=b.dataset.f;render()});
   $$("[data-replay]",v).forEach(b=>b.onclick=async()=>{
@@ -396,20 +406,20 @@ async function vWebhooks(v){
   const [subs,delivs]=await Promise.all([
     load("/api/subscribers",()=>demo.subscribers,d=>asList(d,"subscribers")),
     load("/api/deliveries",()=>demo.deliveries,d=>asList(d,"deliveries"))]);
-  v.innerHTML=`${head(t("webhooksT"),t("webhooksS"),`<button class="btn btn-primary" id="newSubBtn">＋ ${t("newSub")}</button>`)}
+  v.innerHTML=`${head(t("webhooksT"),t("webhooksS"),`<button class="btn btn-primary" id="newSubBtn">${icon("plus")} ${t("newSub")}</button>`)}
   <section class="card"><div class="card-head"><h3>${t("subscribers")}</h3><span class="nav-count">${subs.length}</span></div>
   ${subs.length?`<div class="table-wrap"><table><thead><tr><th>${t("endpoint")}</th><th>${t("events")}</th><th>${t("status")}</th><th>${t("created")}</th><th></th></tr></thead>
     <tbody>${subs.map(s=>`<tr><td><span class="cell-main mono" style="font-size:13px">${esc(s.url)}</span><span class="cell-sub mono">${esc(s.id)}</span></td>
       <td>${(s.events||[]).map(e=>`<span class="pill pill-violet" style="margin-inline-end:5px">${esc(e)}</span>`).join("")}</td>
       <td>${pill(s.status||"active")}</td><td>${ago(s.created_at)}</td>
       <td><div class="row-actions"><button class="mini-btn" data-toggle="${esc(s.id)}">${s.status==="disabled"?"▶":"⏸"}</button><button class="mini-btn danger" data-del-sub="${esc(s.id)}">${t("deleteSub")}</button></div></td></tr>`).join("")}</tbody></table></div>`
-    :empty("⚡",t("noSubs"),t("noSubsS"))}</section>
+    :empty(icon("webhooks"),t("noSubs"),t("noSubsS"))}</section>
   <section class="card mt"><div class="card-head"><div><h3>${t("deliveriesLog")}</h3><p>HMAC-SHA256 · ${state.lang==="ar"?"تحقق من التوقيع قبل المعالجة":"verify the signature before processing"}</p></div></div>
   ${delivs.length?`<div class="table-wrap"><table><thead><tr><th>${t("event")}</th><th>${t("endpoint")}</th><th>${t("status")}</th><th>${t("response")}</th><th>${t("signature")}</th><th>${t("deliveredAt")}</th></tr></thead>
     <tbody>${delivs.map(d=>`<tr><td class="mono cell-main" style="font-size:13px">${esc(d.event)}</td><td class="mono muted">${esc(d.url||d.endpoint||"")}</td>
       <td>${pill(d.status)}</td><td class="num" style="color:${(d.status_code||200)<300?"var(--green)":"var(--rose)"}">${d.status_code||"—"}<span class="cell-sub">${t("attempt")} ${d.attempt||1}</span></td>
       <td class="mono muted" style="font-size:12px">${esc((d.signature||"").slice(0,30))}</td><td>${ago(d.created_at)}</td></tr>`).join("")}</tbody></table></div>`
-    :empty("⚡",t("noDeliv"),t("noDelivS"))}</section>`;
+    :empty(icon("webhooks"),t("noDeliv"),t("noDelivS"))}</section>`;
   $("#newSubBtn").onclick=()=>{
     modal(`${modalHead(t("createSub"),t("createSubS"))}<div class="modal-body">
       <label class="field"><span>${t("endpointUrl")}</span><input id="nsUrl" type="url" placeholder="https://api.yourapp.dev/hooks/backline"></label>
@@ -438,14 +448,14 @@ async function vPayments(v){
     load("/api/payments/reconciliation",()=>demo.reconciliation)]);
   const r=recon||demo.reconciliation;
   let list=charges;if(state.query)list=list.filter(c=>JSON.stringify(c).toLowerCase().includes(state.query));
-  v.innerHTML=`${head(t("paymentsT"),t("paymentsS"),`<button class="btn" id="payExport">⇩ CSV</button>`)}
+  v.innerHTML=`${head(t("paymentsT"),t("paymentsS"),`<button class="btn" id="payExport">${icon("download")} CSV</button>`)}
   <div class="grid grid-3">
-    <article class="card recon"><span class="muted" style="font-weight:700;font-size:13px">${t("gross")}</span><br><strong class="big" data-money="${r.gross||0}">$0</strong><p>▲ 22.1% ${t("vsPrev")}</p></article>
-    <article class="card recon"><span class="muted" style="font-weight:700;font-size:13px">${t("net")}</span><br><strong class="big" data-money="${r.net||0}">$0</strong><p>${t("refunded")}: ${money(r.refunded)} · fees ${money(r.fees)}</p></article>
+    <article class="card recon"><span class="muted" style="font-weight:700;font-size:13px">${t("gross")}</span><br><strong class="big" data-money="${r.gross||0}">$0</strong><p>↑ 22.1% ${t("vsPrev")}</p></article>
+    <article class="card recon"><span class="muted" style="font-weight:700;font-size:13px">${t("net")}</span><br><strong class="big" data-money="${r.net||0}">$0</strong><p>${t("refunded")}: ${money(r.refunded)} · الرسوم ${money(r.fees)}</p></article>
     <article class="card recon"><span class="muted" style="font-weight:700;font-size:13px">${t("recon")} · ${t("reconS")}</span><br>
       <strong class="big">${fmt(r.matched)}<span class="muted" style="font-size:18px"> / ${fmt(r.total)}</span></strong>
       <p>${pill(r.status||"matched")} <span style="margin-inline-start:6px">${t("payout")}: ${r.payout_at?dt(r.payout_at):"—"}</span></p>
-      <ul class="check-list"><li><b>✓</b> ${state.lang==="ar"?"رسوم المعالج متطابقة":"Processor fees matched"}</li><li><b>✓</b> ${state.lang==="ar"?"الاستردادات مسجلة":"Refunds booked"}</li><li><b>✓</b> ${state.lang==="ar"?"لا فروق عملة":"No FX differences"}</li></ul></article>
+      <ul class="check-list"><li><b class="check-ico">${icon("check")}</b> ${state.lang==="ar"?"رسوم المعالج متطابقة":"Processor fees matched"}</li><li><b class="check-ico">${icon("check")}</b> ${state.lang==="ar"?"الاستردادات مسجلة":"Refunds booked"}</li><li><b class="check-ico">${icon("check")}</b> ${state.lang==="ar"?"لا فروق عملة":"No FX differences"}</li></ul></article>
   </div>
   <section class="card mt"><div class="card-head"><h3>${t("charges")}</h3><span class="nav-count">${list.length}</span></div>
   ${list.length?`<div class="table-wrap"><table><thead><tr><th>${t("customer")}</th><th>${t("amount")}</th><th>${t("method")}</th><th>${t("status")}</th><th>${t("created")}</th><th></th></tr></thead>
@@ -579,7 +589,7 @@ function init(){
   $("#wsCreate").onclick=()=>{$("#wsMenu").hidden=true;toast(t("newWorkspace"),state.lang==="ar"?"قريباً في النسخة الحقيقية":"Available on the Scale plan","info")};
   $("#quickCreate").onclick=()=>{
     modal(`${modalHead(t("create"),"")}<div class="modal-body" style="display:grid;gap:10px">
-      ${[["keys","🔑",t("newKey")],["queues","⚙",t("newQueue")],["webhooks","⚡",t("newSub")]].map(([r,ic,l])=>`<button class="btn" style="justify-content:flex-start;padding:15px 17px" data-qc="${r}">${ic} ${l}<span class="spacer"></span>→</button>`).join("")}
+      ${[["keys","keys",t("newKey")],["queues","queues",t("newQueue")],["webhooks","webhooks",t("newSub")]].map(([r,ic,l])=>`<button class="btn" style="justify-content:flex-start;padding:15px 17px" data-qc="${r}">${icon(ic)} ${l}<span class="spacer"></span>${icon("arrow")}</button>`).join("")}
       </div>`);
     $$("[data-qc]").forEach(b=>b.onclick=()=>{closeModal();go(b.dataset.qc);
       setTimeout(()=>{const btn=$("#newKeyBtn,#newQueueBtn,#newSubBtn");if(btn)btn.click()},650)})};
