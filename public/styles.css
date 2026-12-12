@@ -383,3 +383,68 @@ tbody tr:last-child td{border-bottom:0}
   .set-ctl input[type="text"]{flex:1;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ═══ v2 polish: Arabic fit, icons, mobile ═══ */
+:root{--font:"Inter","IBM Plex Sans Arabic",-apple-system,"Segoe UI",Arial,sans-serif}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","Inter",sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .stat-value,html[lang="ar"] .page-head h1{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+.btn svg,.icon-btn svg,.mini-btn svg,.menu-item svg,.warn-box svg,.check-ico svg,.search-ico svg,.chev svg,.reveal-btn svg{width:17px;height:17px;flex:none}
+.icon-btn svg{width:18px;height:18px}
+.chev{display:inline-grid;place-items:center}.chev svg{width:16px;height:16px}
+.search-ico{display:inline-grid;place-items:center}
+.reveal-btn{display:grid;place-items:center;width:38px;height:38px;color:var(--muted)}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.badge{min-width:0}
+.toast-ico svg{width:16px;height:16px}
+.toast-text{min-width:0;overflow-wrap:anywhere}
+.empty-art svg{width:34px;height:34px;color:var(--accent)}
+.feed-ico svg{width:17px;height:17px;color:var(--muted)}
+.check-ico{display:inline-grid;place-items:center}.check-ico svg{width:15px;height:15px}
+body.modal-open{overflow:hidden}
+.auth,.auth-brand,.auth-panel,.auth-hero,.main-col,.view,.card,.page-head>div{min-width:0}
+.auth-hero h1{overflow-wrap:break-word}
+.stat{padding-bottom:58px}
+.stat-spark{bottom:4px;height:40px;width:100%}
+.stat-delta{overflow-wrap:break-word}
+.bar-top{white-space:normal}
+.bar-top span{white-space:nowrap}
+.table-wrap{scrollbar-width:thin}
+td,th{padding-inline:16px}
+.topbar{gap:10px}
+.crumbs{flex:1;overflow:hidden}
+#crumbPage{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:920px){
+  .auth-brand{padding:22px 20px 4px;gap:18px}
+  .auth-hero h1{font-size:clamp(30px,9vw,40px);line-height:1.25}
+  .auth-sub{font-size:15.5px;margin-bottom:8px}
+  .eyebrow{letter-spacing:.04em}
+  .auth-panel{padding:14px 16px 30px}
+  .auth-tools{justify-content:flex-start}
+  [dir="rtl"] .auth-tools{justify-content:flex-end}
+}
+@media(max-width:620px){
+  .topbar{padding:10px 12px;gap:8px}
+  .crumbs .badge{display:none}
+  .icon-btn{width:36px;height:36px}
+  #langBtn,#authLangBtn{width:auto;min-width:44px;padding:0 10px}
+  .top-actions{gap:7px}
+  .top-actions .btn{width:38px;height:38px;padding:0}
+  .view{padding:18px 14px 26px}
+  .page-head{gap:12px;margin-bottom:18px}
+  .page-head h1{font-size:27px}
+  .page-actions .btn{flex:1 1 auto;min-height:44px}
+  .card-head,.feed-item{padding-inline:16px}
+  .toast-root{inset-inline:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:none}
+  .modal-back{padding:10px;align-items:end}
+  .modal{max-height:94dvh;border-radius:20px}
+  .modal-head{padding:20px 20px 0}.modal-body{padding:18px 20px}.modal-foot{padding:0 20px 20px}
+  .modal-foot .btn{flex:1;min-height:46px}
+  table{min-width:600px}
+  .btn-demo{flex-wrap:wrap;row-gap:6px}
+  .auth-card{padding:22px 18px}
+  .segmented .seg{padding:10px 6px;font-size:13.5px;overflow-wrap:anywhere}
+}
+#langBtn,#authLangBtn{width:auto;min-width:48px;padding:0 12px;white-space:nowrap}
+.search-box{min-width:0}.search-box input{min-width:0;flex:1}
+.bar-top strong{white-space:nowrap}
+html[lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:13px}
